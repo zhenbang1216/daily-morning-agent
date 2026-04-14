@@ -36,7 +36,9 @@ daily-morning-agent/
 ├── requirements.txt
 ├── README.md
 └── run.py
-## 🚀 快速开始
+```
+
+## 快速开始
 
 ### 1. 创建环境
 conda create -n morning_agent python=3.11 -y
