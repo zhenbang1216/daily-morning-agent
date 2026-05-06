@@ -22,6 +22,6 @@ class Settings:
     EMAIL_SMTP_PORT = int(os.getenv("EMAIL_SMTP_PORT", "587"))
     EMAIL_SENDER = os.getenv("EMAIL_SENDER")
     EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
-    EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER")
+    EMAIL_RECEIVERS = os.getenv("EMAIL_RECEIVERS", "")
 
     REPORT_LANGUAGE = os.getenv("REPORT_LANGUAGE", "zh-CN")

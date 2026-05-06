@@ -14,7 +14,7 @@ def summarize_morning_report(prompt: str) -> str:
         messages=[
             {
                 "role": "system",
-                "content": "你是一个简洁、准确、实用的中文晨报助手。"
+                "content": "你是一个简洁、准确、实用的中文日报助手。"
             },
             {
                 "role": "user",
