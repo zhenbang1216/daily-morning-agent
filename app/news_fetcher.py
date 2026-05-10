@@ -1,8 +1,10 @@
 import requests
 from app.config import Settings
+from app.retry import retry
 
 
-def fetch_news():
+@retry(max_attempts=3, base_delay=1)
+def fetch_news() -> list[dict[str, str]]:
     url = f"{Settings.TIANAPI_BASE_URL}/{Settings.TIANAPI_NEWS_TYPE}/index"
     params = {
         "key": Settings.TIANAPI_KEY,

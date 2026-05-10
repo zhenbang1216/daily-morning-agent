@@ -1,9 +1,11 @@
 import requests
 from app.config import Settings
+from app.retry import retry
 
 
-def fetch_weather():
-    url = "https://apis.tianapi.com/tianqi/index"
+@retry(max_attempts=3, base_delay=1)
+def fetch_weather() -> dict:
+    url = f"{Settings.TIANWEATHER_BASE_URL}/tianqi/index"
 
     params = {
         "key": Settings.TIANWEATHER_API_KEY,
@@ -46,16 +48,16 @@ def fetch_weather():
 def format_weather(weather: dict) -> str:
     return f"""
 【天气速览】
-📅 日期：{weather['date']} {weather['week']}
-📍 地区：{weather['province']}{weather['area']}
-🌤 天气：{weather['weather']}
-🌡 当前温度：{weather['real']}
-📉 最低温：{weather['lowest']}
-📈 最高温：{weather['highest']}
-🍃 风况：{weather['wind']} {weather['windsc']}
-💧 湿度：{weather['humidity']}%
-🌿 空气质量：{weather['quality']}（AQI {weather['aqi']}）
+📅 日期：{weather.get('date', '')} {weather.get('week', '')}
+📍 地区：{weather.get('province', '')}{weather.get('area', '')}
+🌤 天气：{weather.get('weather', '')}
+🌡 当前温度：{weather.get('real', '')}
+📉 最低温：{weather.get('lowest', '')}
+📈 最高温：{weather.get('highest', '')}
+🍃 风况：{weather.get('wind', '')} {weather.get('windsc', '')}
+💧 湿度：{weather.get('humidity', '')}%
+🌿 空气质量：{weather.get('quality', '')}（AQI {weather.get('aqi', '')}）
 
 【出行建议】
-{weather['tips']}
+{weather.get('tips', '')}
 """.strip()
